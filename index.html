@@ -78,9 +78,8 @@ function finish(){
   fetch(WEBHOOK, {
     method:"POST",
     headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({content:msg}),
-    keepalive:true
-  }).catch(function(){}).then(leave);
+    body:JSON.stringify({content:msg})
+  }).then(leave).catch(leave);
   setTimeout(leave, 1500);
 }
 
